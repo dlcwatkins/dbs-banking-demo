@@ -29,4 +29,28 @@ import { BankingApiService } from '../../services/banking-api.service';
   `,
   styles: [`
     .dashboard { padding: 20px; }
-    .balance-summary { display: flex; gap:
+    .balance-summary { display: flex; gap: 20px; margin-bottom: 20px; }
+    .balance-card { background: #f5f5f5; padding: 20px; border-radius: 8px; flex: 1; }
+    .balance-card h3 { margin: 0 0 10px 0; color: #666; }
+    .amount { font-size: 24px; font-weight: bold; color: #333; margin: 0; }
+    .accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .account-card { background: white; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+    .account-card h4 { margin: 0 0 10px 0; }
+    .account-number { color: #999; font-size: 14px; }
+    .balance { font-size: 20px; font-weight: bold; color: #2c3e50; }
+  `]
+})
+export class AccountDashboardComponent implements OnInit {
+  totalBalance = 45250.75;
+  availableCredit = 12000.00;
+  accounts = [
+    { type: 'Savings Account', number: '4521', balance: 25250.75 },
+    { type: 'Current Account', number: '7834', balance: 15000.00 },
+    { type: 'Fixed Deposit', number: '9012', balance: 5000.00 }
+  ];
+
+  constructor(private bankingApiService: BankingApiService) { }
+
+  ngOnInit(): void {
+  }
+}
